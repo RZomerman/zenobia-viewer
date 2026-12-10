@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101e21" />
+    <title>Zenobia | Cargo decks, machinery & hull</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">Z / ZENOBIA <span>VESSEL STUDIES</span></a>
+      <nav aria-label="Studies"><a href="/">Whole vessel</a><span aria-current="page">New tank top</span><button id="sources">Separated drawings</button></nav>
+      <span class="local">LOCAL / DRAWING REBUILD 01</span>
+    </header>
+    <div class="workspace">
+      <aside>
+        <p class="eyebrow">BOTTOM UP / TOPVIEW.HEIC</p>
+        <h1>Deck by deck<span>.</span></h1>
+        <p class="intro">Three cargo levels, machinery, bow & accommodation.<br />Empty holds. Drawing-based room layouts.</p>
+        <div class="facts"><div><strong>1.50 <small>m</small></strong><span>TANK TOP / ABOVE BL</span></div><div><strong>81.3 <small>m</small></strong><span>LOWER CARGO LENGTH</span></div></div>
+        <section>
+          <div class="section-title"><h2>Inspect the ship</h2><span>01</span></div>
+          <label for="deck-mode">Deck display</label>
+          <select id="deck-mode" aria-label="Deck display"><option value="lower">Lower deck & machinery</option><option value="main" selected>Main / 2nd cargo deck</option><option value="upper">Upper cargo / weather deck</option><option value="both">Lower + main cargo levels</option><option value="accommodation">Accommodation / bridge decks</option><option value="all">All decks together</option><option value="hull">Hull & underwater fittings only</option></select>
+          <button id="complete-bow" class="secondary">Inspect complete bow & bridge</button>
+          <button id="bow-reference" class="secondary">Open high-resolution Alvin bow photo</button>
+          <label for="accommodation-level">Accommodation level</label>
+          <select id="accommodation-level" aria-label="Accommodation level"><option value="a">A-deck / passengers / 22.80 m BL</option><option value="b">B-deck / crew / ≈25.60 m BL</option><option value="c">C-deck / services / ≈28.10 m BL</option><option value="nav">Navigation / ≈30.30 m BL</option><option value="d">Mast deck / ≈33.10 m BL</option><option value="all">All accommodation levels</option></select>
+          <label for="accommodation-room">Inspect a room</label>
+          <select id="accommodation-room" aria-label="Inspect an accommodation room"></select>
+          <p class="help">A-deck level is printed. Higher levels are drawing-scaled estimates: B-to-C boat/services ≈2.5 m; B-to-forward upper/bridge terrace ≈4.7 m. Named rooms and corridors follow the plans; furniture and internal stair symbols remain illustrative, not verified interdeck routes.</p>
+          <label><span>Propellers, rudders & thruster</span><input id="underwater" type="checkbox" checked /></label>
+          <label for="bow-level">Bow platform display</label>
+          <select id="bow-level" aria-label="Bow platform display"><option value="store" selected>Store deck / 12.00 m BL</option><option value="all">Store + exterior landing / 16.00 m BL</option><option value="main">Main-deck chambers only</option></select>
+          <label><span>Fold main lift covers aside</span><input id="lift-covers" type="checkbox" /></label>
+          <label><span>Open coffin doors &amp; under-stair exit</span><input id="coffin-doors" type="checkbox" /></label>
+          <label><span>Open glazed bridge-wing doors</span><input id="bridge-doors" type="checkbox" checked /></label>
+          <label><span>Open spare-blade room floor hatch</span><input id="spare-hatch" type="checkbox" /></label>
+          <label><span>Inspect bow hatches (remove lids)</span><input id="bow-hatches" type="checkbox" /></label>
+          <label><span>Wing service-space detail</span><input id="wing-services" type="checkbox" checked /></label>
+          <label><span>Deploy both stern ramps</span><input id="stern-ramps" type="checkbox" /></label>
+          <label><span>Full-height walls & exterior</span><input id="full-height" type="checkbox" /></label>
+          <label><span>Deck & chamber covers</span><input id="ceiling" type="checkbox" /></label>
+          <label><span>Wing-tank outlines</span><input id="context" type="checkbox" checked /></label>
+          <label><span>Model labels / tags</span><input id="labels" type="checkbox" checked /></label>
+          <label><span>Frame references</span><input id="frames" type="checkbox" checked /></label>
+          <label><span>Fold frame 169 doors aft</span><input id="partition" type="checkbox" /></label>
+          <label><span>Open WT door 201</span><input id="door" type="checkbox" /></label>
+          <label for="engine-level">Engine-room levels</label>
+          <select id="engine-level" aria-label="Engine-room levels"><option value="all">Both machinery levels</option><option value="lower">Lower floor / 1.40 & 2.70 m BL</option><option value="platform">Platform / 5.50 & 6.30 m BL</option><option value="hidden">Hide aft machinery section</option></select>
+          <label><span>Open machinery WT doors</span><input id="engine-doors" type="checkbox" /></label>
+          <label class="range-label" for="skin-opacity"><span>Outer skin opacity</span><output id="skin-opacity-value">20%</output></label>
+          <input id="skin-opacity" type="range" min="0" max="100" value="20" />
+          <p class="help">0% hidden / 100% solid. Hull-only mode restores a solid shell; leaving it restores your inspection opacity. The underside, raised stern and bow are drawing-constrained envelopes, not surveyed hull lines.</p>
+          <label class="range-label" for="overlay"><span>Plan photograph overlay</span><output id="overlay-value">0%</output></label>
+          <input id="overlay" type="range" min="0" max="100" value="0" />
+          <p class="help">Cutaway walls by default; personnel entrances retain their headers. The cargo/engine bulkhead stays full height. Frame 169 doors start closed, as at the sinking. Coffin walls are ghosted for inspection; its precise alignment to the port exit beside the seven grilles remains provisional.</p>
+        </section>
+        <section>
+          <div class="section-title"><h2>Read a feature</h2><span>02</span></div>
+          <select id="feature" aria-label="Inspect a feature"></select>
+          <div class="feature-card"><h3 id="feature-title"></h3><p id="feature-description"></p><small id="feature-confidence"></small></div>
+          <button id="focus" class="secondary">Focus selected detail</button>
+        </section>
+        <section class="reference-preview">
+          <div class="section-title"><h2>Every deck, separated</h2><span>03</span></div>
+          <button id="source-preview" aria-label="Open separated source drawings"><img src="/references/new-plans/lower-level-complete.jpg" alt="The new lower-level plan, showing machinery floor, tank top and forward engine room" /></button>
+          <p class="help">Includes the new 9 December capacity and arrangement photographs, with separate tank, machinery, ramp and forward-access crops. Seven unique photos; one duplicate removed from the gallery. The existing HEIC plans remain the geometry reference. The new sheets do not establish the corrected coffin route; that reconstruction remains provisional.</p>
+        </section>
+        <div class="warning"><strong>Evidence, not false precision.</strong>Frame numbers are not metre dimensions. Floor outlines and access positions are photo-scaled; upper connections are inferred. Neutral inspection colours. Not for engineering or dive planning.</div>
+      </aside>
+      <main id="viewer" aria-label="Interactive tank-top model">
+        <div id="scene"></div>
+        <div class="viewer-heading"><p class="eyebrow"><i></i> FRESH RECONSTRUCTION / NO CARGO</p><h2>Zenobia / deck study <span>DRAWING STUDY / FR. 43 &mdash; 244</span></h2></div>
+        <div class="camera-controls" role="group" aria-label="Camera view and labels"><button data-view="3d" aria-pressed="true">3D</button><button data-view="top" aria-pressed="false">Top</button><button data-view="bottom" aria-pressed="false">Bottom</button><button data-view="side" aria-pressed="false">Side</button><button data-view="front" aria-pressed="false">Front</button><button id="fit">Fit</button><button id="toggle-labels" aria-pressed="true" title="Show or hide all model labels">Labels</button></div>
+        <div id="annotations" aria-hidden="true"></div>
+        <div class="orientation"><span>PORT</span><b>STERN &larr; &nbsp; &nbsp; &rarr; BOW</b><span>STARBOARD</span></div>
+        <div class="model-key"><span class="key lift"></span> Elevator <span class="key access"></span> Access <span class="key hatch"></span> Flush hatches</div>
+        <div class="bottom-bar"><span>Drag to orbit / scroll to zoom / right-drag to pan</span><button id="export">Export visible study GLB</button></div>
+        <div id="loading" role="status">Building the new lower floor...</div>
+        <div id="status" role="status"></div>
+      </main>
+    </div>
+    <footer><span>FRAME SCALE / 2464 mm PER 3 FRAMES</span><span>1500 mm BL / TANK TOP <b>&middot;</b> ORIGINAL ZENOBIA ONLY</span></footer>
+    <dialog id="drawings" aria-labelledby="drawing-title">
+      <div class="dialog-heading"><div><p class="eyebrow">NEW SUPPLIED PLANS / SEPARATED VIEWS</p><h2 id="drawing-title">Tank top</h2></div><button id="close-drawings" aria-label="Close drawings">Close</button></div>
+      <select id="drawing-select" aria-label="Select separated drawing"></select>
+      <p id="drawing-caption"></p>
+      <div class="drawing-image"><img id="drawing-image" alt="" /></div>
+      <a id="open-drawing" target="_blank" rel="noopener">Open full-resolution crop</a>
+      <details><summary>Calibration and what remains uncertain</summary><p>The tank-top floor is labelled 1500 ABOVE BL. Frame 104 and 203 are picked on its own centreline; the matching side-view note gives 64 web spaces of 2464 mm (821 + 822 + 821 mm), a total of 157696 mm. The model uses the mean 0.821333 m frame pitch, not a guessed 0.8 m.</p><p>Transverse scaling uses the upper plan's beam with the adopted 23.04 m vessel beam. The source is a bent, obliquely photographed sheet: widths, boundaries and feature coordinates remain approximate. The photograph overlay is locally aligned at frames 104 and 203, not a survey rectification.</p><p>The 2nd-deck plan and side elevation constrain the ceiling. The printed 9.60/8.60 m main-deck levels connect across frames 104–116. Closed folding flush hatches, rather than a permanent open hole, cover the main-deck lift bay at frames 140–170. The small forward rise, 0.30 m structural allowance, hatch leaves, intermediate stair landing, railings and escape continuations are estimates. Floor-to-floor levels are not certified headroom.</p><p>The 1050 and 2700 BL insets, machinery platform, machinery floor, store deck, ramps and funnel tops are kept separate, not mistaken for extra cargo decks. No later sister-ship geometry, vehicles, freight or inferred rows of columns are used.</p></details>
+      <p class="help">The two supplied wreck photos refine the rounded Door 201 opening, plated enclosure, stair form, rails and service runs. The 100 mm corner radius and 120 mm coaming are visual estimates, not measured dimensions. The 201 marking is not automatically a frame coordinate. Upper flight count and landing levels remain inferred. The hull skin is a photo-scaled envelope, not a surveyed lines plan.</p>
+      <a href="/references/new-plans/complete-top-sheet.jpg" target="_blank" rel="noopener">Open the complete full-resolution top-view photograph</a>
+    </dialog>
+    <script type="module" src="/src/tank-top-main.js"></script>
+  </body>
+</html>

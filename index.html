@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101819" />
+    <title>Zenobia — Cargo Deck Explorer</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <a class="brand" href="./" aria-label="Zenobia home"><span class="brand-mark">Z<span>///</span></span><span>ZENOBIA<span class="brand-sub">VESSEL STUDIES / 001</span></span></a>
+        <nav aria-label="Project"><span class="nav-active">Deck explorer</span><a href="/tank-top.html">New tank-top study ↗</a><button id="wreck-info">Wreck info</button><button id="references">Sources & accuracy <span>↗</span></button></nav>
+        <span class="local-status"><i></i> LOCAL WORKSPACE</span>
+      </header>
+      <div class="workspace">
+        <aside class="sidebar">
+          <div class="project-heading"><span class="eyebrow">RO-RO FERRY · 1979</span><h1>MS Zenobia<span class="title-dot">.</span></h1><p>Inside the cargo decks.</p></div>
+          <div class="ship-facts"><div><strong>165.2<span> m</span></strong><small>ADOPTED LENGTH</small></div><div><strong>23.04<span> m</span></strong><small>ADOPTED BEAM</small></div><div><strong>3</strong><small>CARGO LEVELS</small></div></div>
+          <section class="deck-section"><div class="section-title"><h2>Deck layers</h2><span>01 — 03</span></div><p class="section-help">Original arrangement · before sister-ship conversions</p><div id="deck-list"></div><div class="deck-actions"><button id="all-decks" class="text-button">↗ Show all decks</button><button id="port-interior" class="text-button">Port-side interior ↗</button></div><p id="deck-notes" class="deck-notes">Plan-read elevations. Photo-informed connections. Select a deck for its evidence notes.</p></section>
+          <section class="display-section"><div class="section-title"><h2>Display</h2><button id="reset" class="text-button">Reset</button></div>
+            <p class="section-help">Cargo spaces intentionally empty.</p>
+            <label class="toggle-row"><span><span class="row-icon">⌗</span> Structural frames</span><input id="frames" type="checkbox" checked role="switch" /></label>
+            <label class="toggle-row"><span><span class="row-icon">▤</span> Tanks & machinery</span><input id="tank-context" type="checkbox" checked role="switch" /></label>
+            <label class="toggle-row"><span><span class="row-icon">▰</span> Accommodation</span><input id="accommodation" type="checkbox" checked role="switch" /></label>
+            <label class="toggle-row"><span><span class="row-icon">T</span> Deck labels</span><input id="labels" type="checkbox" checked role="switch" /></label>
+            <div class="slider-label"><label for="explode">Deck separation</label><output id="explode-value">0 m</output></div><input id="explode" type="range" min="0" max="18" step="0.5" value="0" /><div class="range-ends"><span>As built</span><span>Exploded</span></div>
+            <div class="slider-label"><label for="hull">Hull opacity</label><output id="hull-value">100%</output></div><input id="hull" type="range" min="0" max="100" value="100" /><p class="section-help">Reduce opacity or isolate a cargo deck to look inside.</p>
+          </section>
+          <section class="structure-section"><div class="section-title"><h2>Upper structure</h2><span>A / B / C / NAV / D</span></div><label class="control-label" for="structure-level">Inspect a level <span>WhatsApp drawings</span></label><select id="structure-level"><option value="all">Complete upper structure</option></select><label class="toggle-row"><span>Interior cutaway</span><input id="structure-cutaway" type="checkbox" role="switch" /></label><p id="structure-note" class="section-help">Select a level to reveal its compartment arrangement.</p><div class="structure-actions"><button id="structure-focus" class="text-button">Focus structure ↗</button><button id="structure-drawing" class="text-button">View drawing ↗</button></div><p class="section-help">A-deck: 22.80 m BL. Higher levels use estimated 2.8 m storeys. Cutaway lowers walls for inspection; it is not an access plan.</p></section>
+          <section class="handling-section"><div class="section-title"><h2>Cargo handling</h2><span>MacGREGOR</span></div><label class="control-label" for="stern-mode">Twin stern ramps <span>Angles estimated</span></label><select id="stern-mode"><option value="stowed">Stowed</option><option value="deployed">Deployed · straight</option><option value="slewed">Deployed · slewed ±30°</option></select><div class="slider-label"><label for="lift">Lower-hold cargo lift</label><output id="lift-value">Tank top</output></div><input id="lift" type="range" min="0" max="100" step="1" value="0" /><p id="lift-hint" class="section-help">Schematic travel · main ↔ tank top</p></section>
+          <div class="accuracy-note"><span class="note-icon">i</span><p><strong>Plan-informed, not survey-accurate.</strong>Supplied drawings + 1979 photographs. Scaled and inferred geometry is identified in Sources. Not for dive planning.</p></div>
+          <button id="export" class="export-button"><span>↓</span> Export 3D model <small>GLB</small></button>
+        </aside>
+        <main class="viewer" aria-label="Interactive 3D ferry model">
+          <div id="scene"></div>
+          <div class="viewer-heading"><div class="eyebrow"><span class="live-dot"></span> ORIGINAL 1979 ARRANGEMENT</div><div class="model-title">Cargo decks & accommodation <span>v3.0 / PLAN + PHOTO INFORMED</span></div></div>
+          <div class="view-controls" role="group" aria-label="Camera view"><button data-view="perspective" class="active" aria-pressed="true">3D</button><button data-view="top" aria-pressed="false" title="Orthographic plan">Top</button><button data-view="side" aria-pressed="false" title="Orthographic side elevation">Side</button><button data-view="front" aria-pressed="false" title="Orthographic bow elevation">Front</button><span></span><button id="fit" title="Fit model to view" aria-label="Fit model to view">⛶</button></div>
+          <div class="pose-controls"><span>VESSEL ORIENTATION</span><div role="group" aria-label="Vessel orientation"><button id="upright" class="active" aria-pressed="true">Upright</button><button id="wreck" aria-pressed="false">Wreck · port side</button></div></div>
+          <div id="labels-layer" aria-hidden="true"></div>
+          <div class="compass" aria-hidden="true"><div id="compass-arrow">↑</div><span>BOW</span></div>
+          <div class="scale"><div></div><span id="scale-label">20 m</span></div>
+          <div class="canvas-bottom"><span><span class="mouse-icon">◉</span> Drag to orbit <b>·</b> Scroll to zoom <b>·</b> Right-drag to pan</span><div class="canvas-actions"><button id="plan-reference">Plan reference</button><button id="dimensions" aria-pressed="false">↔ &nbsp; Dimensions</button></div></div>
+          <div id="loading" role="status">Preparing the vessel<span>Loading local 3D workspace…</span></div>
+          <div id="toast" role="status"></div>
+          <section class="selection-card" aria-live="polite"><div class="selection-accent"></div><div><span class="eyebrow">CURRENT SELECTION</span><h2 id="selection-title">Complete vessel</h2><p id="selection-description">Main + upper freight decks · lift-served tank-top hold</p></div><button id="isolate" disabled>Isolate deck <span>↗</span></button></section>
+        </main>
+      </div>
+      <dialog id="plan-dialog" aria-labelledby="plan-title">
+        <div class="dialog-heading"><div><span class="eyebrow">SUPPLIED FREIGHT ARRANGEMENT</span><h2 id="plan-title">Read the original plan.</h2></div><button id="close-plan" aria-label="Close plan reference">×</button></div>
+        <p>Source regions used to interpret the cargo decks. Change the highlight to compare the drawings; this does not change your model selection.</p>
+        <div class="plan-tabs" role="group" aria-label="Highlight cargo deck"><button data-plan-deck="upper" aria-pressed="true">Upper deck</button><button data-plan-deck="middle" aria-pressed="false">Main / 2nd deck</button><button data-plan-deck="lower" aria-pressed="false">Lower hold</button></div>
+        <div class="plan-sheet"><img id="plan-image" src="/references/freight-arrangement.png" alt="Supplied Zenobia freight drawing: profile, upper-deck plan, 2nd-deck plan and twin stern ramps." /><svg viewBox="0 0 756 456" aria-hidden="true"><polygon id="plan-highlight" /></svg></div>
+        <h3 id="plan-deck-name"></h3><p id="plan-detail"></p><p id="plan-load" class="plan-load"></p>
+        <p id="plan-calibration" class="section-help"></p>
+        <div class="dialog-warning">Hand-picked source pixels inform the model’s floor outlines, shelter and ramp alignment. The lower hold is highlighted in profile only. Dashed lines are not automatically openings or bulkheads. Printed load notes are not certified operating capacities.</div>
+        <a href="/references/freight-arrangement.png" target="_blank" rel="noopener noreferrer">Open the supplied drawing at original resolution ↗</a>
+      </dialog>
+      <footer><span><i></i> MS ZENOBIA <b>/</b> KOCKUMS · 1979</span><span>PLAN-INFORMED RECONSTRUCTION <b>·</b> METRES</span><button id="about">Evidence & drawings ↗</button></footer>
+    </div>
+    <dialog id="wreck-dialog" aria-labelledby="wreck-title">
+      <div class="dialog-heading"><div><span class="eyebrow">ZENOBIA / HISTORY & WRECK CONTEXT</span><h2 id="wreck-title">From ferry to wreck.</h2></div><button id="close-wreck" aria-label="Close wreck information">×</button></div>
+      <p>An attributed summary of the Easy Divers / ProScubaDiver article. Historical and site information complements the construction study; it does not turn the model into a current wreck survey.</p>
+      <a id="wreck-source" target="_blank" rel="noopener noreferrer">Read the original Zenobia Wreck Cyprus article ↗</a>
+      <div id="wreck-site-facts" class="wreck-facts"></div>
+      <h3>Vessel particulars</h3><dl id="wreck-particulars" class="wreck-particulars"></dl>
+      <h3>Cargo aboard</h3><p id="wreck-cargo"></p>
+      <h3>Loss of the ship</h3><ol id="wreck-timeline" class="wreck-timeline"></ol>
+      <h3>Marine life</h3><p id="wreck-marine-life"></p>
+      <h3>Wreck condition & limitations</h3><p id="wreck-hazards"></p>
+      <div class="dialog-warning"><strong>No depth calibration or dive routes.</strong> The reported 16–43 m site depths are not assigned to the cargo decks. The scene remains a reconstruction of the intact ship; its orientation alone does not reproduce a surveyed wreck. Not for navigation or dive planning.</div>
+      <h3>Where the article disagrees with itself or other sources</h3><p>Conflicting numbers are preserved as source claims rather than silently resolved. None of these claims changes the current 3D geometry.</p>
+      <div id="wreck-conflicts"></div>
+      <p>The original page also includes historical photographs, schematic illustrations and a dive-site map. Refer to those on the source page; they are not treated here as dimensioned construction drawings or current access maps.</p>
+      <button id="compare-evidence" class="export-button">View model evidence & supplied drawings <span>↗</span></button>
+    </dialog>
+    <dialog id="source-dialog">
+      <div class="dialog-heading"><div><span class="eyebrow">RESEARCH / REVISION 03</span><h2>From drawings to deck spaces.</h2></div><button id="close-dialog" aria-label="Close documentation">×</button></div>
+      <p>The reconstruction combines all six supplied WhatsApp drawing photographs with the original Zenobia plans and photographs reproduced by HHV Ferry, the supplied freight diagram, and Luis Jar Torre’s technical article. It represents the original ship before sinking, not her present condition.</p>
+      <div class="research-summary"><div><strong>6.40 m</strong><span>MAIN → UPPER<br>Plan-read floor spacing</span></div><div><strong>7.80 m</strong><span>UPPER → A-DECK<br>Plan-read floor spacing</span></div><div><strong>Lift, not ramp</strong><span>LOWER HOLD ACCESS<br>Documented by HHV</span></div></div>
+      <h3>From schematic blocks to interpreted spaces</h3>
+      <p>The cargo floor envelopes now follow the supplied freight drawing. Above the shelter, A / B / C / navigation / D levels have drawing-informed rooms, corridors and fittings instead of generic stacked boxes. Inspect a level in Upper structure, then use Interior cutaway to reveal its partitions. Higher storey heights, individual small-room boundaries and furniture remain estimated.</p>
+      <p>The main deck has a port ramp up and a separate lift down to the shorter hold. Two aft funnels, twin stern ramps at the article’s reported 24.5 × 7.2 m, pilot-door markers, wing tanks and central double-bottom tank context clarify the overall arrangement.</p>
+      <p>The supplied <em>VIEW AT PORT SIDE</em> drawing is interpreted as an internal longitudinal elevation looking toward port. Its stairs, doorways and enclosed A-deck–machinery passage are treated as internal ship structure. Use <strong>Port-side interior</strong> to isolate the main cargo level and compare this arrangement without the outer hull obscuring it.</p>
+      <div class="dialog-warning"><strong>Conflicting dimensions:</strong> the model adopts 165.20 × 23.04 m from two ferry archives. Dive publications also quote around 172 × 28 m. These have not been reconciled against an original dimensioned hull plan; the model dimensions are an explicit working choice, not a certified correction.</div>
+      <h3>Evidence ledger</h3><p class="evidence-intro">“Plan annotation” means a visible printed number. “Photo / plan” establishes arrangement, not exact dimensions. Scaled positions and missing geometry remain estimates.</p>
+      <div id="evidence-ledger"></div>
+      <section id="drawing-gallery"><h3>Your supplied drawings</h3><label for="drawing-select" class="control-label">Drawing photograph <span>Rotated for reading</span></label><select id="drawing-select"></select><figure><a id="drawing-link" target="_blank" rel="noopener noreferrer"><img id="drawing-image" alt="" loading="lazy" /></a><figcaption id="drawing-caption"></figcaption></figure><p class="section-help">Click the photograph to open its full-size local copy. Photos are skewed, cropped or partly obscured; coloured hand markings are not treated as routes.</p></section>
+      <section id="technical-study"><h3>Interpreting the technical article & photographs</h3><p>Original summaries and modelling consequences from Luis Jar Torre’s <em>Una emperatriz inestable</em>, published in <em>Revista General de Marina</em>, April 2014. The article is not reproduced in full.</p><a id="technical-source" target="_blank" rel="noopener noreferrer">Read the original Spanish technical article ↗</a><div id="technical-facts"></div><h3>What the pictures clarify</h3><ul id="photo-interpretation"></ul><div id="technical-caution" class="dialog-warning"></div><div id="technical-figures"></div></section>
+      <h3>Public references & original photographs</h3><div id="public-sources"></div>
+      <h3>Original ship, not the converted sisters</h3><p>HHV distinguishes Zenobia’s original high freight deck from the lowered deck and inserted passenger deck on the later Fantasia / Fiesta conversions. Those later dimensions and bow drive-through arrangements are not imported into this reconstruction. Original photographs take precedence; sister-ship images are contextual only.</p>
+      <h3>Colours & interpretive zones</h3><p>The white / grey exterior, dark underwater body and funnel markings follow the original photographs rather than construction primer. Exact shades remain approximate because the scans have colour casts and some evidence is black-and-white. Cargo-layer and room-zone tints distinguish spaces; they are not verified interior paint colours.</p>
+      <h3>Remaining limitations</h3><p>The supplied photographs predominantly show the profile, upper accommodation and part of the midship section; they do not supply a detailed lower-hold plan or readable full hull dimensions. Lower-hold elevation and boundaries, lift footprint, exact ramp geometry, hull lines, structural spacing, machinery and vehicles remain approximations. Accommodation is a simplified interpretation of the named rooms, not a dimensionally exact cabin survey. The cargo is illustrative, not a recreation of a verified manifest.</p>
+      <div class="dialog-warning">Not suitable for navigation, engineering or dive planning. Wreck orientation only rolls the intact reconstruction; it does not represent damage, access routes, current cargo positions or seabed conditions.</div>
+      <h3>Explore & export</h3><p>Orbit in 3D or use orthographic Top / Side / Front views for drawing comparisons. Isolate a cargo deck, reduce hull opacity or hide Accommodation to look inside. Cargo spaces are intentionally empty. Cargo-lift motion is available with assembled decks; stern ramp angles are schematic. GLB export includes the current visible arrangement and its evidence metadata, but not screen labels, reference photographs or the grid.</p>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

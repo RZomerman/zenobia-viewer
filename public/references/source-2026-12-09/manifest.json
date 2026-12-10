@@ -1,0 +1,172 @@
+{
+  "sourceDirectory": "Pictures/Zenobia/source",
+  "ingested": "2026-12-09",
+  "processing": "EXIF orientation, one 90-degree clockwise rotation, and unscaled crops only. No perspective rectification or AI enhancement.",
+  "inputs": [
+    {
+      "filename": "WhatsApp Image 2026-12-09 at 11.43.22.jpeg",
+      "sha256": "8f94db51221b50032a9f4d8621e67c4c115cc6ab2eee68076304a5da371697bd",
+      "width": 445,
+      "height": 1280
+    },
+    {
+      "filename": "WhatsApp Image 2026-12-09 at 11.45.00 (1).jpeg",
+      "sha256": "8f94db51221b50032a9f4d8621e67c4c115cc6ab2eee68076304a5da371697bd",
+      "width": 445,
+      "height": 1280
+    },
+    {
+      "filename": "WhatsApp Image 2026-12-09 at 11.45.00 (2).jpeg",
+      "sha256": "c0ef76eccdecc996339b99c42a3dab3174f9963078cb3b22ffadfd58a7cf5308",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "filename": "WhatsApp Image 2026-12-09 at 11.45.00 (3).jpeg",
+      "sha256": "c0da30b98bedb21bf8c0f38ec504119686dcaba7feff4ac43c64a2babde6e743",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "filename": "WhatsApp Image 2026-12-09 at 11.45.00 (4).jpeg",
+      "sha256": "b52b01cbcd7510ccb56e8add9b0cf41dc68db5f0894cce996bcc947898acf355",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "filename": "WhatsApp Image 2026-12-09 at 11.45.00 (5).jpeg",
+      "sha256": "00e4d3e778ef9ec35024cda5765c56e9500d3ecde28311ce48578c7b9cce9c4b",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "filename": "WhatsApp Image 2026-12-09 at 11.45.00.jpeg",
+      "sha256": "82dc60da95ff26cc389c40f29d65475ade123c43573b1f59497ca6e41556525b",
+      "width": 1280,
+      "height": 669
+    },
+    {
+      "filename": "WhatsApp Image 2026-12-09 at 11.45.01.jpeg",
+      "sha256": "40b92dee26c156b0983831be9af619b2e107c6f1ee46dc0250a2a40c52b41677",
+      "width": 1280,
+      "height": 960
+    }
+  ],
+  "assets": [
+    {
+      "id": "capacity-complete",
+      "source": "WhatsApp Image 2026-12-09 at 11.43.22.jpeg",
+      "original": "capacity-complete-original.jpeg",
+      "file": "capacity-complete.jpg",
+      "rotationCounterclockwise": 270,
+      "width": 1280,
+      "height": 445
+    },
+    {
+      "id": "arrangement-complete",
+      "source": "WhatsApp Image 2026-12-09 at 11.45.00.jpeg",
+      "original": "arrangement-complete-original.jpeg",
+      "file": "arrangement-complete.jpg",
+      "rotationCounterclockwise": 0,
+      "width": 1280,
+      "height": 669
+    },
+    {
+      "id": "capacity-forward-loads",
+      "source": "WhatsApp Image 2026-12-09 at 11.45.00 (2).jpeg",
+      "original": "capacity-forward-loads-original.jpeg",
+      "file": "capacity-forward-loads.jpg",
+      "rotationCounterclockwise": 0,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "id": "capacity-tables",
+      "source": "WhatsApp Image 2026-12-09 at 11.45.00 (3).jpeg",
+      "original": "capacity-tables-original.jpeg",
+      "file": "capacity-tables.jpg",
+      "rotationCounterclockwise": 0,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "id": "arrangement-aft",
+      "source": "WhatsApp Image 2026-12-09 at 11.45.00 (4).jpeg",
+      "original": "arrangement-aft-original.jpeg",
+      "file": "arrangement-aft.jpg",
+      "rotationCounterclockwise": 0,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "id": "arrangement-forward",
+      "source": "WhatsApp Image 2026-12-09 at 11.45.00 (5).jpeg",
+      "original": "arrangement-forward-original.jpeg",
+      "file": "arrangement-forward.jpg",
+      "rotationCounterclockwise": 0,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "id": "capacity-aft-accommodation",
+      "source": "WhatsApp Image 2026-12-09 at 11.45.01.jpeg",
+      "original": "capacity-aft-accommodation-original.jpeg",
+      "file": "capacity-aft-accommodation.jpg",
+      "rotationCounterclockwise": 0,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "id": "tank-capacity-table",
+      "parent": "capacity-tables",
+      "file": "tank-capacity-table.jpg",
+      "cropPixels": [
+        489,
+        93,
+        829,
+        535
+      ],
+      "width": 340,
+      "height": 442
+    },
+    {
+      "id": "machinery-particulars",
+      "parent": "capacity-tables",
+      "file": "machinery-particulars.jpg",
+      "cropPixels": [
+        902,
+        91,
+        1207,
+        586
+      ],
+      "width": 305,
+      "height": 495
+    },
+    {
+      "id": "dimensions-cargo-ramps",
+      "parent": "capacity-tables",
+      "file": "dimensions-cargo-ramps.jpg",
+      "cropPixels": [
+        475,
+        575,
+        1208,
+        934
+      ],
+      "width": 733,
+      "height": 359
+    },
+    {
+      "id": "forward-cargo-access",
+      "parent": "capacity-forward-loads",
+      "file": "forward-cargo-access.jpg",
+      "cropPixels": [
+        359,
+        207,
+        649,
+        873
+      ],
+      "width": 290,
+      "height": 666
+    }
+  ]
+}
